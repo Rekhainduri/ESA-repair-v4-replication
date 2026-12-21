@@ -1,0 +1,8 @@
+step,criterion,excluded_n,remaining_n,remaining_success,remaining_failure
+S0_Raw,Raw objective1_binary_full_training_dataset.csv,0,3069,507,2562
+E1_NonProtocolPrompt,"Exclude prompt_type not in {P1, P2, P3} (removes P4, P8)",67,3002,446,2556
+E2_NonProtocolVariant,"Exclude variant not in {V1, V2, V3} (removes V4-V7)",219,2783,303,2480
+E3_PostRepairOrRerun,Exclude _R1/_Rn rerun suffix and 'Corrected Success' post-repair labels,57,2726,288,2438
+E4_MissingSourceCode,Exclude missing or empty generated_code_text (unverifiable / unrepairable),25,2701,271,2430
+E5_DuplicateCellKey,"Exclude duplicate (project, workflow_id, model_provider, prompt_type, variant) rows",10,2691,271,2420
+E6_AppNotRunning,Exclude 'Environment Error - Application Not Running' (invalid execution harness state),0,2691,271,2420

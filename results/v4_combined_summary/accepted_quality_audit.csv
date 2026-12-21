@@ -1,0 +1,80 @@
+project,record_id,mode,init_layer,diff_ratio,orig_asserts,new_asserts,orig_actions,new_actions,orig_urls,new_urls
+JPetStore 6,JPS_CLAUDE_P3V3_02432,B2,COMPILATION,0.0602,6,6,2,2,/,/
+JPetStore 6,JPS_CLAUDE_P3V3_02432,B3,COMPILATION,0.0602,6,6,2,2,/,/
+JPetStore 6,JPS_CLAUDE_P3V3_02432,B4,COMPILATION,0.0602,6,6,2,2,/,/
+JPetStore 6,JPS_CLAUDE_P3V3_02447,B2,LOCATOR_ROUTE,0.02,9,9,2,2,/,/
+JPetStore 6,JPS_CLAUDE_P3V3_02447,B4,LOCATOR_ROUTE,0.02,9,9,2,2,/,/
+JPetStore 6,JPetStore6_JPS-WF01_P1_OpenAI_V02,B2,ASSERTION,0.1073,1,1,1,1,,
+JPetStore 6,JPetStore6_JPS-WF01_P1_OpenAI_V02,B4,ASSERTION,0.163,1,1,1,1,,
+JPetStore 6,JPetStore6_JPS-WF01_P2_Claude_V03,B2,LOCATOR_ROUTE,0.2051,5,5,1,1,/,/
+JPetStore 6,JPetStore6_JPS-WF01_P2_Claude_V03,B3,LOCATOR_ROUTE,0.2051,5,5,1,1,/,/
+JPetStore 6,JPetStore6_JPS-WF01_P2_Claude_V03,B4,LOCATOR_ROUTE,0.2051,5,5,1,1,/,/
+JPetStore 6,JPetStore6_JPS-WF01_P2_OpenAI_V02,B3,LOCATOR_ROUTE,0.1515,6,6,1,1,/,/
+JPetStore 6,JPetStore6_JPS-WF01_P2_OpenAI_V02,B4,LOCATOR_ROUTE,0.1515,6,6,1,1,/,/
+LibrarySystem,LibrarySystem_LIB-WF01_P2_DeepSeek_V01,B3,LOCATOR_ROUTE,0.0593,27,27,0,0,/;/books;/authors;/categories,/;/books;/authors;/categories
+LibrarySystem,LibrarySystem_LIB-WF01_P2_DeepSeek_V01,B4,LOCATOR_ROUTE,0.0435,27,28,0,0,/;/books;/authors;/categories,/;/books;/authors;/categories
+LibrarySystem,LibrarySystem_LIB-WF02_P1_DeepSeek_V01,B3,LOCATOR_ROUTE,0.0503,20,20,0,0,,
+LibrarySystem,LibrarySystem_LIB-WF02_P2_DeepSeek_V01,B2,PASS,0.0,9,9,0,0,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF02_P2_DeepSeek_V01,B3,PASS,0.0,9,9,0,0,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF02_P2_DeepSeek_V01,B4,PASS,0.0,9,9,0,0,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF02_P3_DeepSeek_V01,B2,PASS,0.0,9,9,0,0,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF02_P3_DeepSeek_V01,B3,PASS,0.0,9,9,0,0,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF02_P3_DeepSeek_V01,B4,PASS,0.0,9,9,0,0,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF03_P1_DeepSeek_V01,B2,PASS,0.0,4,4,1,1,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF03_P1_DeepSeek_V01,B3,PASS,0.0,4,4,1,1,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF03_P1_DeepSeek_V01,B4,PASS,0.0,4,4,1,1,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF03_P2_DeepSeek_V01,B2,PASS,0.0,5,5,1,1,/books;/books,/books;/books
+LibrarySystem,LibrarySystem_LIB-WF03_P2_DeepSeek_V01,B3,PASS,0.0,5,5,1,1,/books;/books,/books;/books
+LibrarySystem,LibrarySystem_LIB-WF03_P2_DeepSeek_V01,B4,PASS,0.0,5,5,1,1,/books;/books,/books;/books
+LibrarySystem,LibrarySystem_LIB-WF03_P3_DeepSeek_V01,B3,LOCATOR_ROUTE,0.026,12,12,2,2,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF03_P3_DeepSeek_V01,B4,LOCATOR_ROUTE,0.026,12,12,2,2,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF05_P2_DeepSeek_V01,B3,LOCATOR_ROUTE,0.1075,13,15,2,2,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF05_P2_DeepSeek_V01,B4,LOCATOR_ROUTE,0.0615,13,15,2,2,/books,/books
+LibrarySystem,LibrarySystem_LIB-WF05_P3_DeepSeek_V01,B3,LOCATOR_ROUTE,0.0323,16,16,2,2,/books;/books,/books;/books
+LibrarySystem,LibrarySystem_LIB-WF06_P1_DeepSeek_V01,B2,LOCATOR_ROUTE,0.0196,10,11,5,5,/;/books;/books;/books,/;/books;/books;/books
+LibrarySystem,LibrarySystem_LIB-WF06_P1_DeepSeek_V01,B3,LOCATOR_ROUTE,0.0573,10,12,5,5,/;/books;/books;/books,/;/books;/books;/books
+LibrarySystem,LibrarySystem_LIB-WF06_P1_DeepSeek_V01,B4,LOCATOR_ROUTE,0.0573,10,11,5,5,/;/books;/books;/books,/;/books;/books;/books
+LibrarySystem,LibrarySystem_LIB-WF06_P2_DeepSeek_V01,B2,PASS,0.0,11,11,8,8,/books;/searchBook,/books;/searchBook
+LibrarySystem,LibrarySystem_LIB-WF06_P2_DeepSeek_V01,B3,PASS,0.0,11,11,8,8,/books;/searchBook,/books;/searchBook
+LibrarySystem,LibrarySystem_LIB-WF06_P2_DeepSeek_V01,B4,PASS,0.0,11,11,8,8,/books;/searchBook,/books;/searchBook
+LibrarySystem,LibrarySystem_LIB-WF06_P3_DeepSeek_V01,B2,PASS,0.0,12,12,9,9,/books;/books;/books;/books,/books;/books;/books;/books
+LibrarySystem,LibrarySystem_LIB-WF06_P3_DeepSeek_V01,B3,PASS,0.0,12,12,9,9,/books;/books;/books;/books,/books;/books;/books;/books
+LibrarySystem,LibrarySystem_LIB-WF06_P3_DeepSeek_V01,B4,PASS,0.0,12,12,9,9,/books;/books;/books;/books,/books;/books;/books;/books
+LibrarySystem,LibrarySystem_LIB-WF08_P1_DeepSeek_V01,B4,ASSERTION,0.0816,4,4,3,3,/categories;/categories,/categories;/categories
+Spring PetClinic,SpringPetClinic_SPC-WF01_P1_DeepSeek_V01,B2,LOCATOR_ROUTE,0.0667,7,7,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P1_DeepSeek_V01,B3,LOCATOR_ROUTE,0.1,7,7,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P1_DeepSeek_V01,B4,LOCATOR_ROUTE,0.1,7,7,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P1_OpenAI_V01,B3,LOCATOR_ROUTE,0.129,7,7,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P1_OpenAI_V01,B4,LOCATOR_ROUTE,0.129,7,7,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P2_Claude_V01,B2,PASS,0.0,6,6,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P2_Claude_V01,B3,PASS,0.0,6,6,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P2_Claude_V01,B4,PASS,0.0,6,6,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P2_OpenAI_V02,B2,COMPILATION,0.1538,8,8,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF01_P2_OpenAI_V02,B4,COMPILATION,0.1538,8,8,0,0,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF03_P1_Claude_V02,B2,COMPILATION,0.0196,4,4,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF03_P1_Claude_V02,B3,COMPILATION,0.0196,4,4,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF03_P1_Claude_V02,B4,COMPILATION,0.0196,4,4,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF06_P1_Claude_V03,B2,PASS,0.0,14,14,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF06_P1_Claude_V03,B3,PASS,0.0,14,14,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF06_P1_Claude_V03,B4,PASS,0.0,14,14,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF06_P2_OpenAI_V02,B2,LOCATOR_ROUTE,0.1,6,6,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF06_P2_OpenAI_V02,B3,LOCATOR_ROUTE,0.1,6,6,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF06_P2_OpenAI_V02,B4,LOCATOR_ROUTE,0.129,6,6,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF07_P3_DeepSeek_V01,B2,ASSERTION,0.0172,6,6,3,3,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF07_P3_DeepSeek_V01,B3,ASSERTION,0.0172,6,6,3,3,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF07_P3_DeepSeek_V01,B4,ASSERTION,0.0172,6,6,3,3,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF09_P1_Claude_V01,B2,LOCATOR_ROUTE,0.0238,2,2,7,7,http://localhost:8080,http://localhost:8080
+Spring PetClinic,SpringPetClinic_SPC-WF11_P1_Claude_V03,B4,LOCATOR_ROUTE,0.0536,8,9,3,4,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF12_P2_DeepSeek_V03,B2,LOCATOR_ROUTE,0.05,12,13,4,4,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF13_P3_Claude_V01,B2,LOCATOR_ROUTE,0.029,7,7,6,6,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF13_P3_Claude_V01,B3,LOCATOR_ROUTE,0.029,7,8,6,6,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF13_P3_Claude_V01,B4,LOCATOR_ROUTE,0.029,7,7,6,6,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF18_P2_Claude_V01,B2,LOCATOR_ROUTE,0.0291,9,9,4,4,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF18_P2_Claude_V01,B3,LOCATOR_ROUTE,0.1845,9,9,4,4,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF18_P2_Claude_V01,B4,LOCATOR_ROUTE,0.0291,9,9,4,4,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF24_P1_Claude_V03,B2,COMPILATION,0.0263,6,6,1,1,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF24_P1_Claude_V03,B3,COMPILATION,0.0263,6,6,1,1,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF24_P1_Claude_V03,B4,COMPILATION,0.0263,6,6,1,1,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF27_P3_DeepSeek_V02,B2,LOCATOR_ROUTE,0.0192,11,11,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF27_P3_DeepSeek_V02,B3,LOCATOR_ROUTE,0.0192,11,11,2,2,/,/
+Spring PetClinic,SpringPetClinic_SPC-WF27_P3_DeepSeek_V02,B4,LOCATOR_ROUTE,0.0192,11,11,2,2,/,/

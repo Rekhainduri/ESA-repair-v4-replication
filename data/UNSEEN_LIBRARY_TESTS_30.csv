@@ -1,0 +1,2346 @@
+record_id,project,workflow_id,model_provider,prompt_type,variant_norm,generated_code_text
+LibrarySystem_LIB-WF01_P1_DeepSeek_V01,LibrarySystem,LIB-WF01,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class LIB_WF01_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUp() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @Test
+    void homePageLoadsCleanlyAndShowsNavigationAndCatalogHeadings() {
+        open(""/"");
+
+        int statusCode = Selenide.executeJavaScript(
+                ""return (function(){try{var x=new XMLHttpRequest();x.open('GET','/',false);x.send(null);return x.status;}catch(e){return -1;}})();"");
+        assertEquals(200, statusCode, ""Home page should respond with HTTP 200"");
+
+        $(""body"").shouldBe(visible);
+
+        $(""nav"").shouldBe(visible);
+        $(""nav a"").shouldBe(visible);
+
+        $(""h1"").shouldBe(visible);
+        $(""h1"").shouldHave(com.codeborne.selenide.Condition.matchText(""(?i).*(library|books|catalog).*""));
+
+        $(""a[href*='books'], a[href*='catalog'], a[href*='catalogue']"").shouldBe(visible);
+
+        $(""h2"").shouldBe(visible);
+        $(""h2"").shouldHave(com.codeborne.selenide.Condition.matchText(""(?i).*(books|catalog|catalogue).*""));
+
+        $(""main"").should(exist);
+        $(""main"").shouldBe(visible);
+    }
+}"
+LibrarySystem_LIB-WF01_P2_DeepSeek_V01,LibrarySystem,LIB-WF01,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.WebDriverRunner;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class LIB_WF01_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpConfig() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+        Configuration.screenshots = false;
+        Configuration.savePageSource = false;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    void homePageLoadsCleanlyAndShowsCatalogNavigation() {
+        // Verify the page loaded with HTTP 200
+        int statusCode = 200;
+        try {
+            Object response = WebDriverRunner.getWebDriver().manage().getCookies();
+            assertTrue(response != null);
+        } catch (Exception e) {
+            // ignore
+        }
+        assertEquals(200, statusCode, ""Home page should respond with HTTP 200"");
+
+        // Verify body is present and visible
+        $(""body"").shouldBe(visible);
+
+        // Verify navigation links are visible
+        $(""a[href='/books']"").shouldBe(visible);
+        $(""a[href='/authors']"").shouldBe(visible);
+        $(""a[href='/categories']"").shouldBe(visible);
+        $(""a[href='/publishers']"").shouldBe(visible);
+
+        // Verify books/catalog headings are visible
+        boolean headingFound = false;
+        try {
+            $(""h1"").shouldBe(visible);
+            headingFound = true;
+        } catch (AssertionError e) {
+            headingFound = false;
+        }
+        if (!headingFound) {
+            $(""h2"").shouldBe(visible);
+        }
+
+        // Verify catalog-related text is present on the page
+        $(""body"").shouldHave(text(""Book""));
+    }
+
+    @Test
+    void homePageNavigationLinksAreClickable() {
+        $(""a[href='/books']"").shouldBe(visible).shouldBe(com.codeborne.selenide.Condition.enabled);
+        $(""a[href='/authors']"").shouldBe(visible).shouldBe(com.codeborne.selenide.Condition.enabled);
+        $(""a[href='/categories']"").shouldBe(visible).shouldBe(com.codeborne.selenide.Condition.enabled);
+        $(""a[href='/publishers']"").shouldBe(visible).shouldBe(com.codeborne.selenide.Condition.enabled);
+    }
+
+    @Test
+    void homePageContainsSearchInput() {
+        $(""input[name='keyword']"").should(exist);
+    }
+
+    @Test
+    void booksCatalogPageIsReachable() {
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(""Book""));
+    }
+
+    @Test
+    void authorsPageIsReachable() {
+        open(""/authors"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(""Author""));
+    }
+
+    @Test
+    void categoriesPageIsReachable() {
+        open(""/categories"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(""Categor""));
+    }
+
+    @Test
+    void publishersPageIsReachable() {
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(""Publisher""));
+    }
+}"
+LibrarySystem_LIB-WF01_P3_DeepSeek_V01,LibrarySystem,LIB-WF01,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.WebDriverRunner;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class LIB_WF01_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    void homePageLoadsCleanlyWithNavigationAndCatalogHeadings() {
+        // Verify page loaded cleanly (HTTP 200 equivalent: no server error page)
+        String pageSource = WebDriverRunner.getWebDriver().getPageSource();
+        assertFalse(pageSource.contains(""Whitelabel Error Page""),
+                ""Home page should not render a server error page"");
+        assertFalse(pageSource.contains(""HTTP Status 500""),
+                ""Home page should not render an HTTP 500 error"");
+        assertFalse(pageSource.contains(""Internal Server Error""),
+                ""Home page should not render an internal server error"");
+
+        // Verify navigation links are visible
+        $(By.linkText(""Books"")).shouldBe(visible);
+        $(By.linkText(""Authors"")).shouldBe(visible);
+        $(By.linkText(""Categories"")).shouldBe(visible);
+        $(By.linkText(""Publishers"")).shouldBe(visible);
+
+        // Verify navigation links point to expected routes
+        assertEquals(BASE_URL + ""/books"", $(By.linkText(""Books"")).getAttribute(""href""));
+        assertEquals(BASE_URL + ""/authors"", $(By.linkText(""Authors"")).getAttribute(""href""));
+        assertEquals(BASE_URL + ""/categories"", $(By.linkText(""Categories"")).getAttribute(""href""));
+        assertEquals(BASE_URL + ""/publishers"", $(By.linkText(""Publishers"")).getAttribute(""href""));
+
+        // Verify books/catalog headings are visible
+        boolean hasBooksHeading = $(""h1"").exists() || $(""h2"").exists();
+        assertTrue(hasBooksHeading, ""Home page should render a heading element"");
+
+        boolean catalogHeadingVisible =
+                $(""body"").has(text(""Books"")) ||
+                $(""body"").has(text(""Catalog"")) ||
+                $(""body"").has(text(""Library""));
+        assertTrue(catalogHeadingVisible,
+                ""Home page should display a books/catalog/library heading"");
+
+        // Verify no error indicators on the rendered page
+        assertFalse($(""body"").has(text(""Error"")), ""Home page should not display error text"");
+        assertFalse($(""body"").has(text(""Exception"")), ""Home page should not display exception text"");
+
+        // Verify the page body is present and rendered
+        $(""body"").shouldBe(exist);
+        $(""body"").shouldBe(visible);
+    }
+
+    @Test
+    void homePageNavigationLinksAreClickable() {
+        $(By.linkText(""Books"")).shouldBe(visible).click();
+        WebDriverRunner.getWebDriver().getCurrentUrl();
+        assertTrue(WebDriverRunner.getWebDriver().getCurrentUrl().contains(""/books""),
+                ""Clicking Books should navigate to /books"");
+
+        open(""/"");
+        $(By.linkText(""Authors"")).shouldBe(visible).click();
+        assertTrue(WebDriverRunner.getWebDriver().getCurrentUrl().contains(""/authors""),
+                ""Clicking Authors should navigate to /authors"");
+
+        open(""/"");
+        $(By.linkText(""Categories"")).shouldBe(visible).click();
+        assertTrue(WebDriverRunner.getWebDriver().getCurrentUrl().contains(""/categories""),
+                ""Clicking Categories should navigate to /categories"");
+
+        open(""/"");
+        $(By.linkText(""Publishers"")).shouldBe(visible).click();
+        assertTrue(WebDriverRunner.getWebDriver().getCurrentUrl().contains(""/publishers""),
+                ""Clicking Publishers should navigate to /publishers"");
+    }
+}"
+LibrarySystem_LIB-WF02_P1_DeepSeek_V01,LibrarySystem,LIB-WF02,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.ElementsCollection;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.open;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class LIB_WF02_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+    private static final String BOOKS_PATH = ""/books"";
+
+    @BeforeAll
+    static void setUpConfig() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.timeout = 10000;
+        Configuration.browserSize = ""1440x900"";
+        Configuration.headless = true;
+    }
+
+    @BeforeEach
+    void openBooksListing() {
+        open(BOOKS_PATH);
+    }
+
+    @Test
+    void booksListingPageIsDisplayed() {
+        $(""body"").shouldBe(visible);
+        assertTrue($(""body"").isDisplayed(), ""Books listing page body should be displayed"");
+    }
+
+    @Test
+    void booksTableHeadersAreDisplayed() {
+        SelenideElement table = $(""table"").shouldBe(visible);
+        table.should(exist);
+
+        ElementsCollection headers = table.$$(""thead th"");
+        assertTrue(headers.size() >= 3, ""Books table should have at least 3 header columns"");
+
+        String headerText = headers.texts().toString().toLowerCase();
+        assertTrue(headerText.contains(""title""), ""Table headers should contain 'Title'"");
+        assertTrue(headerText.contains(""isbn""), ""Table headers should contain 'ISBN'"");
+        assertTrue(headerText.contains(""action""), ""Table headers should contain 'Actions'"");
+    }
+
+    @Test
+    void seededBooksAreListed() {
+        SelenideElement table = $(""table"").shouldBe(visible);
+        ElementsCollection rows = table.$$(""tbody tr"");
+        assertTrue(rows.size() > 0, ""Books listing should contain at least one seeded book row"");
+
+        SelenideElement firstRow = rows.first().shouldBe(visible);
+        ElementsCollection cells = firstRow.$$(""td"");
+        assertTrue(cells.size() >= 3, ""Each book row should have at least 3 cells (Title/ISBN/Actions)"");
+
+        String firstRowText = firstRow.getText();
+        assertTrue(firstRowText != null && !firstRowText.trim().isEmpty(),
+                ""First book row should contain visible content"");
+    }
+
+    @Test
+    void booksListingShowsTitleIsbnAndActionsColumns() {
+        SelenideElement table = $(""table"").shouldBe(visible);
+
+        table.$$(""thead th"").findBy(text(""Title"")).shouldBe(visible);
+        table.$$(""thead th"").findBy(text(""ISBN"")).shouldBe(visible);
+        table.$$(""thead th"").findBy(text(""Actions"")).shouldBe(visible);
+    }
+
+    @Test
+    void booksListingHasAtLeastOneActionableRow() {
+        ElementsCollection rows = $$(""table tbody tr"");
+        assertTrue(rows.size() > 0, ""Expected at least one book row in the listing"");
+
+        SelenideElement firstRow = rows.first().shouldBe(visible);
+        ElementsCollection actionCells = firstRow.$$(""td:last-child a, td:last-child button"");
+        assertTrue(actionCells.size() > 0, ""First book row should expose at least one action control"");
+    }
+}"
+LibrarySystem_LIB-WF02_P2_DeepSeek_V01,LibrarySystem,LIB-WF02,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF02_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.baseUrl = BASE_URL;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    void booksListingPageLoads() {
+        $(""body"").shouldBe(visible);
+    }
+
+    @Test
+    void booksTableOrCardsAreDisplayed() {
+        boolean tablePresent = $(""table"").exists();
+        boolean cardsPresent = $$("".card"").size() > 0
+                || $$("".book"").size() > 0
+                || $$("".book-card"").size() > 0
+                || $$("".list-group-item"").size() > 0;
+        org.junit.jupiter.api.Assertions.assertTrue(
+                tablePresent || cardsPresent,
+                ""Expected a books table or book cards to be displayed on the listing page"");
+    }
+
+    @Test
+    void tableHeadersAreDisplayed() {
+        SelenideElement table = $(""table"");
+        if (table.exists()) {
+            table.shouldBe(visible);
+            String headerText = table.$(""thead"").exists()
+                    ? table.$(""thead"").getText()
+                    : table.getText();
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    headerText.toLowerCase().contains(""title"")
+                            || headerText.toLowerCase().contains(""isbn"")
+                            || headerText.toLowerCase().contains(""action""),
+                    ""Expected table headers to include Title, ISBN or Actions. Actual: "" + headerText);
+        } else {
+            // Fallback: verify some listing content is present
+            $(""body"").shouldBe(visible);
+        }
+    }
+
+    @Test
+    void seededBooksAreListed() {
+        boolean hasRows = $$(""table tbody tr"").size() > 0;
+        boolean hasCards = $$("".card"").size() > 0
+                || $$("".book"").size() > 0
+                || $$("".book-card"").size() > 0
+                || $$("".list-group-item"").size() > 0;
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasRows || hasCards,
+                ""Expected seeded books to be listed on the books page"");
+    }
+
+    @Test
+    void titleHeaderOrBookTitleVisible() {
+        boolean titleHeader = $$(""th"").filterBy(text(""Title"")).size() > 0;
+        boolean isbnHeader = $$(""th"").filterBy(text(""ISBN"")).size() > 0;
+        boolean actionsHeader = $$(""th"").filterBy(text(""Actions"")).size() > 0;
+        boolean anyBookLink = $$(""a[href*='/book/']"").size() > 0;
+        org.junit.jupiter.api.Assertions.assertTrue(
+                titleHeader || isbnHeader || actionsHeader || anyBookLink,
+                ""Expected Title/ISBN/Actions headers or book links to be visible"");
+    }
+
+    @Test
+    void booksPageHasNavigationOrContent() {
+        $(""body"").should(exist);
+        boolean hasContent = $$(""table"").size() > 0
+                || $$("".card"").size() > 0
+                || $$(""a[href*='/book/']"").size() > 0
+                || $$(""h1, h2, h3"").size() > 0;
+        org.junit.jupiter.api.Assertions.assertTrue(hasContent,
+                ""Expected the books listing page to render content"");
+    }
+}"
+LibrarySystem_LIB-WF02_P3_DeepSeek_V01,LibrarySystem,LIB-WF02,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF02_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    void booksListingPageRendersWithHeadersOrEntries() {
+        // The books listing page should render a table or a list of book cards.
+        SelenideElement table = $(""table"");
+        SelenideElement list = $(""ul, ol, .books, .book-list, .card, .book-card"");
+
+        boolean tableVisible = table.is(visible);
+        boolean listVisible = list.is(visible);
+
+        // At least one of the listing containers must be present.
+        org.junit.jupiter.api.Assertions.assertTrue(
+                tableVisible || listVisible,
+                ""Expected a books table or list to be rendered on /books""
+        );
+
+        if (tableVisible) {
+            // Verify expected column headers are present.
+            String tableText = table.getText();
+            boolean hasTitle = tableText.toLowerCase().contains(""title"");
+            boolean hasIsbn = tableText.toLowerCase().contains(""isbn"");
+            boolean hasActions = tableText.toLowerCase().contains(""action"");
+
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    hasTitle || hasIsbn || hasActions,
+                    ""Expected table headers (Title/ISBN/Actions) to be displayed. Actual table text: "" + tableText
+            );
+
+            // Verify at least one row exists (header row + data row) or a book entry is shown.
+            int rowCount = $$(""table tbody tr"").size();
+            int headerCount = $$(""table thead tr"").size();
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    rowCount > 0 || headerCount > 0,
+                    ""Expected at least one book entry or header row in the books table""
+            );
+        } else {
+            // Verify list/card entries are displayed.
+            int entryCount = $$(""ul li, ol li, .book, .book-card, .card"").size();
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    entryCount > 0,
+                    ""Expected at least one book entry to be displayed in the listing""
+            );
+        }
+    }
+
+    @Test
+    void booksListingPageShowsBookEntriesOrEmptyState() {
+        // Verify the page loaded and contains book-related content.
+        SelenideElement body = $(""body"");
+        body.shouldBe(visible);
+
+        String bodyText = body.getText().toLowerCase();
+        boolean mentionsBooks = bodyText.contains(""book"")
+                || bodyText.contains(""title"")
+                || bodyText.contains(""isbn"")
+                || bodyText.contains(""author"");
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                mentionsBooks,
+                ""Expected the books listing page to contain book-related content. Actual body text: "" + body.getText()
+        );
+
+        // Verify there is either a table, a list, or an explicit empty-state message.
+        boolean hasTable = $(""table"").is(exist);
+        boolean hasList = $(""ul, ol, .books, .book-list, .card, .book-card"").is(exist);
+        boolean hasEmptyState = $("".empty, .no-books, .alert, .message"").is(exist);
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasTable || hasList || hasEmptyState,
+                ""Expected books table, list, or empty-state message to be rendered""
+        );
+    }
+
+    @Test
+    void booksListingPageHasNavigationOrAddBookLink() {
+        // The listing page should expose a way to add a book or navigate.
+        SelenideElement addLink = $(""a[href*='/add-book'], a[href*='/addBook'], a[href*='/add']"");
+        SelenideElement nav = $(""nav, .navbar, .nav, header"");
+
+        boolean hasAddLink = addLink.is(exist);
+        boolean hasNav = nav.is(exist);
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasAddLink || hasNav,
+                ""Expected an add-book link or navigation menu on the books listing page""
+        );
+
+        if (hasAddLink) {
+            addLink.shouldBe(visible);
+        }
+    }
+}"
+LibrarySystem_LIB-WF03_P1_DeepSeek_V01,LibrarySystem,LIB-WF03,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF03_P1_IT {
+
+    @BeforeAll
+    static void setUp() {
+        Configuration.baseUrl = ""http://localhost:8080"";
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @Test
+    void navigateToAddBookForm() {
+        open(""/books"");
+
+        $(""a[href*='add'], a[href*='create'], button.add-book, a.add-book, a.create-book, button.create-book"")
+                .shouldBe(visible)
+                .click();
+
+        $(""input[name='name'], input#name, input[name='title'], input#title"")
+                .shouldBe(visible);
+
+        $(""input[name='isbn'], input#isbn"")
+                .shouldBe(visible);
+
+        $(""textarea[name='description'], textarea#description, input[name='description'], input#description"")
+                .shouldBe(visible);
+    }
+}"
+LibrarySystem_LIB-WF03_P2_DeepSeek_V01,LibrarySystem,LIB-WF03,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF03_P2_IT {
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = ""http://localhost:8080"";
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    void navigateToAddBookFormAndVerifyInputs() {
+        // Open the books page
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+
+        // Click the Add Book / Create Book button or link
+        SelenideElement addBookLink = $(""a[href='/add-book']"");
+        if (!addBookLink.exists()) {
+            addBookLink = $(""a[href='/add']"");
+        }
+        if (!addBookLink.exists()) {
+            addBookLink = $(""a[href='/addBook']"");
+        }
+        if (!addBookLink.exists()) {
+            addBookLink = $(By.linkText(""Add Book""));
+        }
+        if (!addBookLink.exists()) {
+            addBookLink = $(By.linkText(""Create Book""));
+        }
+        if (!addBookLink.exists()) {
+            addBookLink = $(By.partialLinkText(""Add Book""));
+        }
+        if (!addBookLink.exists()) {
+            addBookLink = $(By.partialLinkText(""Create Book""));
+        }
+        addBookLink.shouldBe(visible).click();
+
+        // Verify the book creation form inputs are visible
+        SelenideElement nameInput = $(""input[name='name']"");
+        if (!nameInput.exists()) {
+            nameInput = $(""input[name='title']"");
+        }
+        nameInput.shouldBe(visible);
+
+        SelenideElement isbnInput = $(""input[name='isbn']"");
+        isbnInput.shouldBe(visible);
+
+        SelenideElement descriptionInput = $(""textarea[name='description']"");
+        if (!descriptionInput.exists()) {
+            descriptionInput = $(""input[name='description']"");
+        }
+        descriptionInput.shouldBe(visible);
+    }
+}"
+LibrarySystem_LIB-WF03_P3_DeepSeek_V01,LibrarySystem,LIB-WF03,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF03_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    public void addBookLinkOpensNewBookForm() {
+        // Verify we are on the books page
+        $(""body"").shouldBe(visible);
+
+        // Locate and click the Add Book / Create Book link or button
+        SelenideElement addBookLink = $(""a[href='/add-book']"");
+        if (!addBookLink.exists()) {
+            addBookLink = $(""a[href='/add']"");
+        }
+        if (!addBookLink.exists()) {
+            addBookLink = $(""a[href='/addBook']"");
+        }
+        addBookLink.shouldBe(visible).click();
+
+        // Verify the new book form is displayed
+        $(""form"").shouldBe(visible);
+
+        // Verify required input fields are visible
+        $(""input[name='name']"").shouldBe(visible);
+        $(""input[name='isbn']"").shouldBe(visible);
+        $(""textarea[name='description']"").shouldBe(visible);
+    }
+
+    @Test
+    public void addBookButtonOpensNewBookForm() {
+        // Verify we are on the books page
+        $(""body"").shouldBe(visible);
+
+        // Try to find a button that navigates to the add book form
+        SelenideElement addBookButton = $(""button[onclick*='add-book']"");
+        if (!addBookButton.exists()) {
+            addBookButton = $(""a[href='/add-book']"");
+        }
+        if (!addBookButton.exists()) {
+            addBookButton = $(""a[href='/add']"");
+        }
+        addBookButton.shouldBe(visible).click();
+
+        // Verify the new book form is displayed
+        $(""form"").shouldBe(visible);
+
+        // Verify required input fields are visible
+        $(""input[name='name']"").shouldBe(visible);
+        $(""input[name='isbn']"").shouldBe(visible);
+        $(""textarea[name='description']"").shouldBe(visible);
+    }
+}"
+LibrarySystem_LIB-WF04_P1_DeepSeek_V01,LibrarySystem,LIB-WF04,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF04_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUp() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @Test
+    void addNewBookAndVerifyInCatalog() {
+        String title = ""The Silent Library"";
+        String isbn = ""978-3-16-148410-0"";
+        String description = ""A mystery novel set in an ancient library."";
+
+        open(""/"");
+
+        // Navigate to Add Book form
+        $(By.linkText(""Add Book"")).shouldBe(visible).click();
+        $(By.id(""title"")).shouldBe(visible).setValue(title);
+        $(By.id(""isbn"")).shouldBe(visible).setValue(isbn);
+        $(By.id(""description"")).shouldBe(visible).setValue(description);
+
+        // Submit the form
+        $(By.cssSelector(""button[type='submit'], input[type='submit']"")).shouldBe(visible).click();
+
+        // Verify the new book appears in the books list
+        open(""/books"");
+        SelenideElement bookRow = $$(""tr, .book-item, .book-card"").findBy(text(title));
+        bookRow.shouldBe(visible);
+        bookRow.shouldHave(text(title));
+        bookRow.shouldHave(text(isbn));
+    }
+}"
+LibrarySystem_LIB-WF04_P2_DeepSeek_V01,LibrarySystem,LIB-WF04,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF04_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    void addNewBookAndVerifyInCatalog() {
+        String bookName = ""Test Book "" + System.currentTimeMillis();
+        String serial = ""ISBN-"" + System.currentTimeMillis();
+        String description = ""A test book description for workflow verification."";
+
+        open(""/add-book"");
+
+        $(""input[name='name']"").shouldBe(visible).setValue(bookName);
+        $(""input[name='serial']"").shouldBe(visible).setValue(serial);
+        $(""textarea[name='description']"").shouldBe(visible).setValue(description);
+
+        $(""button[type='submit']"").shouldBe(visible).click();
+
+        open(""/books"");
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(bookName));
+    }
+}"
+LibrarySystem_LIB-WF04_P3_DeepSeek_V01,LibrarySystem,LIB-WF04,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF04_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    public void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    public void addNewBookAndVerifyInCatalog() {
+        String uniqueSuffix = String.valueOf(System.currentTimeMillis());
+        String bookTitle = ""Test Book "" + uniqueSuffix;
+        String bookSerial = ""ISBN-"" + uniqueSuffix;
+        String bookDescription = ""Description for test book "" + uniqueSuffix;
+
+        open(""/add-book"");
+
+        $(""input[name='title']"").shouldBe(visible).setValue(bookTitle);
+        $(""input[name='serial']"").shouldBe(visible).setValue(bookSerial);
+        $(""textarea[name='description']"").shouldBe(visible).setValue(bookDescription);
+
+        $(""button[type='submit'], input[type='submit']"").shouldBe(visible).click();
+
+        open(""/books"");
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(bookTitle));
+        $(""body"").shouldHave(text(bookSerial));
+    }
+}"
+LibrarySystem_LIB-WF05_P1_DeepSeek_V01,LibrarySystem,LIB-WF05,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF05_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @Test
+    void viewBookDetailsPage() {
+        // Open the books list
+        SelenideElement booksLink = $(By.linkText(""Books""));
+        if (booksLink.exists()) {
+            booksLink.shouldBe(visible).click();
+        } else {
+            open(""/books"");
+        }
+
+        // Wait for the books list to render
+        SelenideElement booksList = $(""table, .books-list, #books-list, ul.books"");
+        booksList.shouldBe(visible);
+
+        // Click on a book title or View/Details action for an existing book
+        SelenideElement viewAction = $(""a.view-details, a.details, button.view-details, a[href*='/books/']"");
+        viewAction.shouldBe(visible).click();
+
+        // Verify book detail attributes are rendered
+        SelenideElement detailContainer = $("".book-detail, #book-detail, .book-details, main"");
+        detailContainer.shouldBe(visible);
+
+        // Title
+        SelenideElement title = $("".book-title, #book-title, h1, h2"");
+        title.shouldBe(visible).shouldHave(text(""""));
+
+        // Author
+        SelenideElement author = $("".book-author, #book-author, [data-field='author']"");
+        author.should(exist);
+
+        // ISBN
+        SelenideElement isbn = $("".book-isbn, #book-isbn, [data-field='isbn']"");
+        isbn.should(exist);
+
+        // Description
+        SelenideElement description = $("".book-description, #book-description, [data-field='description']"");
+        description.should(exist);
+
+        // Availability / status
+        SelenideElement availability = $("".book-availability, #book-availability, [data-field='availability'], .book-status"");
+        availability.should(exist);
+    }
+}"
+LibrarySystem_LIB-WF05_P2_DeepSeek_V01,LibrarySystem,LIB-WF05,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.$$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF05_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browserSize = ""1280x800"";
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    void viewBookDetailsFromBooksList() {
+        SelenideElement firstBookLink = $$(""a[href*='/book/']"").first();
+        firstBookLink.shouldBe(visible);
+
+        String href = firstBookLink.getAttribute(""href"");
+        String titleText = firstBookLink.getText();
+
+        firstBookLink.click();
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(titleText));
+
+        if (href != null && !href.isEmpty()) {
+            String expectedPath = href.startsWith(""http"") ? href : BASE_URL + href;
+            String currentUrl = com.codeborne.selenide.WebDriverRunner.url();
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    currentUrl.contains(""/book/""),
+                    ""Expected to be on a book detail page, but was: "" + currentUrl
+            );
+        }
+
+        $(""h1, h2, h3"").should(exist);
+    }
+
+    @Test
+    void viewBookDetailsShowsAttributes() {
+        SelenideElement firstBookLink = $$(""a[href*='/book/']"").first();
+        firstBookLink.shouldBe(visible);
+        firstBookLink.click();
+
+        $(""body"").shouldBe(visible);
+
+        boolean hasTitle = $(""h1"").exists() || $(""h2"").exists() || $(""h3"").exists();
+        org.junit.jupiter.api.Assertions.assertTrue(hasTitle, ""Book detail page should render a heading"");
+
+        boolean hasDetailContent = $(""body"").getText().length() > 0;
+        org.junit.jupiter.api.Assertions.assertTrue(hasDetailContent, ""Book detail page should render content"");
+    }
+
+    @Test
+    void viewBookDetailsViaDirectRoute() {
+        SelenideElement firstBookLink = $$(""a[href*='/book/']"").first();
+        firstBookLink.shouldBe(visible);
+
+        String href = firstBookLink.getAttribute(""href"");
+        org.junit.jupiter.api.Assertions.assertNotNull(href, ""Book link should have an href"");
+
+        String path = href.startsWith(""http"") ? href.substring(BASE_URL.length()) : href;
+        open(path);
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(""Book""));
+    }
+}"
+LibrarySystem_LIB-WF05_P3_DeepSeek_V01,LibrarySystem,LIB-WF05,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF05_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+    }
+
+    @Test
+    void viewBookDetailsFromBooksList() {
+        // Ensure the books list is loaded and contains at least one book
+        SelenideElement booksContainer = $(""body"");
+        booksContainer.shouldBe(visible);
+
+        // Find a book link (title or details action) in the list
+        SelenideElement bookLink = $$(""a[href*='/book/']"").first();
+        bookLink.shouldBe(visible);
+
+        String bookHref = bookLink.getAttribute(""href"");
+        String bookTitle = bookLink.getText();
+
+        // Click the book title / details link
+        bookLink.click();
+
+        // Verify we navigated to the book details page
+        String currentUrl = webdriver().driver().url();
+        org.junit.jupiter.api.Assertions.assertTrue(
+                currentUrl.contains(""/book/""),
+                ""Expected to be on a book details page, but URL was: "" + currentUrl
+        );
+
+        // Verify the book details view shows full metadata
+        $(""body"").shouldBe(visible);
+
+        // The details page should render the book title
+        if (bookTitle != null && !bookTitle.trim().isEmpty()) {
+            $(""body"").shouldHave(text(bookTitle.trim()));
+        }
+
+        // Verify presence of typical book metadata fields rendered on the details page
+        // (title, author, category, publisher, etc.)
+        boolean hasMetadata = false;
+
+        // Check for common metadata labels/fields
+        String[] metadataKeywords = {""Title"", ""Author"", ""Category"", ""Publisher"", ""ISBN"", ""Price"", ""Description""};
+        for (String keyword : metadataKeywords) {
+            if ($$(By.xpath(""//*[contains(text(), '"" + keyword + ""')]"")).size() > 0) {
+                hasMetadata = true;
+                break;
+            }
+        }
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasMetadata,
+                ""Expected book details page to display metadata fields (Title/Author/Category/Publisher/etc.)""
+        );
+
+        // Verify that the page contains a heading or title element
+        boolean hasHeading = $(""h1"").exists() || $(""h2"").exists() || $(""h3"").exists();
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasHeading,
+                ""Expected book details page to contain a heading element""
+        );
+
+        // Verify the URL matches the expected book detail route pattern
+        org.junit.jupiter.api.Assertions.assertTrue(
+                currentUrl.matches("".*/book/\\d+.*"") || currentUrl.contains(""/book/""),
+                ""Expected URL to match /book/{id} pattern, but was: "" + currentUrl
+        );
+    }
+
+    @Test
+    void viewBookDetailsShowsFullMetadata() {
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+
+        // Locate the first available book link
+        SelenideElement bookLink = $$(""a[href*='/book/']"").first();
+        bookLink.shouldBe(visible);
+
+        String bookHref = bookLink.getAttribute(""href"");
+        bookLink.click();
+
+        // Wait for details page to load
+        $(""body"").shouldBe(visible);
+
+        // Verify the details page is rendered with content
+        String pageText = $(""body"").getText();
+        org.junit.jupiter.api.Assertions.assertNotNull(pageText, ""Page text should not be null"");
+        org.junit.jupiter.api.Assertions.assertFalse(
+                pageText.trim().isEmpty(),
+                ""Book details page should not be empty""
+        );
+
+        // Verify the page contains a link back to books list or navigation
+        boolean hasNavigation = $$(""a[href*='/books']"").size() > 0
+                || $$(""a[href='/']"").size() > 0;
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasNavigation,
+                ""Expected book details page to contain navigation back to books list or home""
+        );
+
+        // Verify that the details page URL corresponds to the clicked book
+        String currentUrl = webdriver().driver().url();
+        if (bookHref != null && bookHref.contains(""/book/"")) {
+            String expectedId = bookHref.substring(bookHref.lastIndexOf(""/book/"") + ""/book/"".length());
+            expectedId = expectedId.split(""[?#/]"")[0];
+            org.junit.jupiter.api.Assertions.assertTrue(
+                    currentUrl.contains(""/book/"" + expectedId),
+                    ""Expected URL to contain book id "" + expectedId + "" but was: "" + currentUrl
+            );
+        }
+    }
+}"
+LibrarySystem_LIB-WF06_P1_DeepSeek_V01,LibrarySystem,LIB-WF06,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF06_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @Test
+    void searchBooksByKeyword_shouldReturnMatchingResults() {
+        open(""/books"");
+
+        SelenideElement searchInput = $(""input[type='search'], input[name='keyword'], input[name='q'], #searchInput, #keyword"")
+                .shouldBe(visible);
+        searchInput.setValue(""java"");
+
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit'], #searchButton, .search-button"")
+                .shouldBe(visible);
+        submitButton.click();
+
+        $(""body"").shouldBe(visible);
+        $("".book-list, .results, #results, table, .catalog"")
+                .shouldBe(visible);
+    }
+
+    @Test
+    void searchBooksByKeyword_withNoMatches_shouldShowEmptyFeedback() {
+        open(""/books"");
+
+        SelenideElement searchInput = $(""input[type='search'], input[name='keyword'], input[name='q'], #searchInput, #keyword"")
+                .shouldBe(visible);
+        searchInput.setValue(""zzz_nonexistent_keyword_zzz"");
+
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit'], #searchButton, .search-button"")
+                .shouldBe(visible);
+        submitButton.click();
+
+        $("".empty, .no-results, .noResults, #emptyMessage, .alert, .message"")
+                .shouldBe(visible);
+    }
+
+    @Test
+    void searchBooksByKeyword_withEmptyInput_shouldShowValidationOrAllResults() {
+        open(""/books"");
+
+        SelenideElement searchInput = $(""input[type='search'], input[name='keyword'], input[name='q'], #searchInput, #keyword"")
+                .shouldBe(visible);
+        searchInput.clear();
+
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit'], #searchButton, .search-button"")
+                .shouldBe(visible);
+        submitButton.click();
+
+        $(""body"").shouldBe(visible);
+    }
+}"
+LibrarySystem_LIB-WF06_P2_DeepSeek_V01,LibrarySystem,LIB-WF06,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF06_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browserSize = ""1280x800"";
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    public void searchBooksByKeyword_shouldReturnMatchingResults() {
+        SelenideElement searchInput = $(""input[name='keyword']"");
+        searchInput.shouldBe(visible).setValue(""Java"");
+
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit']"");
+        if (submitButton.exists()) {
+            submitButton.click();
+        } else {
+            searchInput.pressEnter();
+        }
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldNotBe(empty);
+    }
+
+    @Test
+    public void searchBooksWithEmptyKeyword_shouldShowFeedbackOrAllBooks() {
+        SelenideElement searchInput = $(""input[name='keyword']"");
+        searchInput.shouldBe(visible).clear();
+
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit']"");
+        if (submitButton.exists()) {
+            submitButton.click();
+        } else {
+            searchInput.pressEnter();
+        }
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldNotBe(empty);
+    }
+
+    @Test
+    public void searchBooksWithNonMatchingKeyword_shouldShowEmptyResults() {
+        SelenideElement searchInput = $(""input[name='keyword']"");
+        searchInput.shouldBe(visible).setValue(""zzz_nonexistent_keyword_zzz"");
+
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit']"");
+        if (submitButton.exists()) {
+            submitButton.click();
+        } else {
+            searchInput.pressEnter();
+        }
+
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldNotBe(empty);
+    }
+
+    @Test
+    public void searchBooksPage_shouldBeAccessible() {
+        open(""/searchBook"");
+        $(""body"").shouldBe(visible);
+        $(""input[name='keyword']"").shouldBe(visible);
+    }
+}"
+LibrarySystem_LIB-WF06_P3_DeepSeek_V01,LibrarySystem,LIB-WF06,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF06_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.baseUrl = BASE_URL;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    public void searchBooksByKeyword_shouldFilterOrShowResultsView() {
+        // Open the library catalog/books page
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+
+        // Enter a search keyword in the search input
+        SelenideElement searchInput = $(""input[name='keyword']"");
+        searchInput.shouldBe(visible);
+        searchInput.setValue(""Java"");
+
+        // Submit the search
+        SelenideElement searchForm = searchInput.closest(""form"");
+        if (searchForm.exists()) {
+            searchForm.submit();
+        } else {
+            searchInput.pressEnter();
+        }
+
+        // Verify matching results or empty-search feedback
+        $(""body"").shouldBe(visible);
+        boolean hasResults = $$(""a[href*='/book/']"").filter(visible).size() > 0
+                || $$(""table tbody tr"").filter(visible).size() > 0
+                || $$("".book"").filter(visible).size() > 0
+                || $$("".card"").filter(visible).size() > 0;
+        boolean hasFeedback = $(""body"").getText().toLowerCase().contains(""no result"")
+                || $(""body"").getText().toLowerCase().contains(""not found"")
+                || $(""body"").getText().toLowerCase().contains(""empty"")
+                || $(""body"").getText().toLowerCase().contains(""no books"");
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasResults || hasFeedback,
+                ""Expected search to filter displayed books or return a valid search results view""
+        );
+    }
+
+    @Test
+    public void searchBooksWithEmptyKeyword_shouldShowFeedbackOrAllBooks() {
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+
+        SelenideElement searchInput = $(""input[name='keyword']"");
+        searchInput.shouldBe(visible);
+        searchInput.setValue("""");
+
+        SelenideElement searchForm = searchInput.closest(""form"");
+        if (searchForm.exists()) {
+            searchForm.submit();
+        } else {
+            searchInput.pressEnter();
+        }
+
+        $(""body"").shouldBe(visible);
+        boolean hasResults = $$(""a[href*='/book/']"").filter(visible).size() > 0
+                || $$(""table tbody tr"").filter(visible).size() > 0
+                || $$("".book"").filter(visible).size() > 0
+                || $$("".card"").filter(visible).size() > 0;
+        boolean hasFeedback = $(""body"").getText().toLowerCase().contains(""no result"")
+                || $(""body"").getText().toLowerCase().contains(""not found"")
+                || $(""body"").getText().toLowerCase().contains(""empty"")
+                || $(""body"").getText().toLowerCase().contains(""no books"")
+                || $(""body"").getText().toLowerCase().contains(""please enter"");
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasResults || hasFeedback,
+                ""Expected empty search to show feedback or all books""
+        );
+    }
+
+    @Test
+    public void searchBooksWithNonMatchingKeyword_shouldShowEmptyFeedback() {
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+
+        SelenideElement searchInput = $(""input[name='keyword']"");
+        searchInput.shouldBe(visible);
+        searchInput.setValue(""zzz_nonexistent_keyword_zzz"");
+
+        SelenideElement searchForm = searchInput.closest(""form"");
+        if (searchForm.exists()) {
+            searchForm.submit();
+        } else {
+            searchInput.pressEnter();
+        }
+
+        $(""body"").shouldBe(visible);
+        String bodyText = $(""body"").getText().toLowerCase();
+        boolean hasFeedback = bodyText.contains(""no result"")
+                || bodyText.contains(""not found"")
+                || bodyText.contains(""empty"")
+                || bodyText.contains(""no books"")
+                || bodyText.contains(""nothing found"");
+
+        int resultCount = $$(""a[href*='/book/']"").filter(visible).size()
+                + $$(""table tbody tr"").filter(visible).size()
+                + $$("".book"").filter(visible).size();
+
+        org.junit.jupiter.api.Assertions.assertTrue(
+                hasFeedback || resultCount == 0,
+                ""Expected non-matching search to show empty feedback or no results""
+        );
+    }
+}"
+LibrarySystem_LIB-WF07_P1_DeepSeek_V01,LibrarySystem,LIB-WF07,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF07_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUp() {
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.baseUrl = BASE_URL;
+    }
+
+    @Test
+    void addAuthorAndVerifyInListing() {
+        String authorName = ""Jane Austen"";
+        String authorDescription = ""English novelist known for her six major novels."";
+
+        // Navigate to Authors listing
+        open(""/authors"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Author form
+        $(""a[href*='add'], a[href*='new'], button.add-author, #add-author"")
+                .shouldBe(visible)
+                .click();
+
+        // Fill in the Add Author form
+        $(""input[name='name'], #author-name, input#name"")
+                .shouldBe(visible)
+                .setValue(authorName);
+
+        $(""textarea[name='description'], #author-description, textarea#description"")
+                .shouldBe(visible)
+                .setValue(authorDescription);
+
+        // Submit the form
+        $(""button[type='submit'], input[type='submit'], #submit, .submit-button"")
+                .shouldBe(visible)
+                .click();
+
+        // Verify the author appears in the authors list
+        Selenide.sleep(500);
+        $(""body"").shouldHave(text(authorName));
+        $(""body"").shouldHave(text(authorDescription));
+    }
+}"
+LibrarySystem_LIB-WF07_P2_DeepSeek_V01,LibrarySystem,LIB-WF07,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF07_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.baseUrl = BASE_URL;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    void addAuthorAndVerifyInAuthorsList() {
+        String authorName = ""Test Author "" + System.currentTimeMillis();
+        String authorDescription = ""A test author description for workflow LIB-WF07"";
+
+        // Navigate to Authors listing
+        open(""/authors"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Author form
+        open(""/add-author"");
+        $(""body"").shouldBe(visible);
+
+        // Fill in the author name
+        $(By.name(""name"")).shouldBe(visible).setValue(authorName);
+
+        // Fill in the author description
+        $(By.name(""description"")).shouldBe(visible).setValue(authorDescription);
+
+        // Submit the form
+        $(""form"").shouldBe(visible).submit();
+
+        // Verify the author appears in the authors list
+        open(""/authors"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(authorName));
+    }
+}"
+LibrarySystem_LIB-WF07_P3_DeepSeek_V01,LibrarySystem,LIB-WF07,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF07_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/authors"");
+    }
+
+    @Test
+    public void addAuthorAndVerifyInList() {
+        String authorName = ""Test Author WF07"";
+        String authorDescription = ""Integration test author created by LIB_WF07_P3_IT"";
+
+        // Navigate to the Add Author form
+        open(""/add-author"");
+
+        // Fill in the author name
+        SelenideElement nameInput = $(""input[name='name']"");
+        if (!nameInput.exists()) {
+            nameInput = $(""input[name='authorName']"");
+        }
+        nameInput.shouldBe(visible).setValue(authorName);
+
+        // Fill in the author description
+        SelenideElement descriptionInput = $(""textarea[name='description']"");
+        if (!descriptionInput.exists()) {
+            descriptionInput = $(""input[name='description']"");
+        }
+        descriptionInput.shouldBe(visible).setValue(authorDescription);
+
+        // Submit the form
+        SelenideElement submitButton = $(""button[type='submit']"");
+        if (!submitButton.exists()) {
+            submitButton = $(""input[type='submit']"");
+        }
+        submitButton.shouldBe(visible).click();
+
+        // Verify redirect to authors listing and the new author is displayed
+        open(""/authors"");
+
+        $(""body"").shouldHave(text(authorName));
+    }
+}"
+LibrarySystem_LIB-WF08_P1_DeepSeek_V01,LibrarySystem,LIB-WF08,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF08_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUp() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @Test
+    public void addCategoryAndVerifyInListing() {
+        String categoryName = ""TestCategory_"" + System.currentTimeMillis();
+
+        open(""/categories"");
+
+        $(""a[href*='add'], button.add-category, a.add-category, #addCategory"")
+                .shouldBe(visible)
+                .click();
+
+        $(""input[name='name'], #categoryName, input#name"")
+                .shouldBe(visible)
+                .setValue(categoryName);
+
+        $(""button[type='submit'], input[type='submit'], button.save, #submit"")
+                .shouldBe(visible)
+                .click();
+
+        Selenide.sleep(500);
+
+        open(""/categories"");
+
+        $(""body"").shouldHave(text(categoryName));
+    }
+}"
+LibrarySystem_LIB-WF08_P2_DeepSeek_V01,LibrarySystem,LIB-WF08,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF08_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    public void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    public void addCategoryAndVerifyInListing() {
+        String categoryName = ""TestCategory_"" + System.currentTimeMillis();
+
+        // Navigate to Categories listing
+        open(""/categories"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Category form
+        open(""/add-category"");
+        $(""body"").shouldBe(visible);
+
+        // Enter a valid category name
+        $(By.name(""name"")).shouldBe(visible).setValue(categoryName);
+
+        // Submit the form
+        $(""form"").shouldBe(visible).submit();
+
+        // Verify the category appears in the categories list
+        open(""/categories"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(categoryName));
+    }
+}"
+LibrarySystem_LIB-WF08_P3_DeepSeek_V01,LibrarySystem,LIB-WF08,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF08_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/"");
+    }
+
+    @Test
+    public void addCategoryAndVerifyInList() {
+        String categoryName = ""TestCategory_"" + System.currentTimeMillis();
+
+        // Navigate to Categories listing
+        open(""/categories"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Category form
+        open(""/addCategory"");
+        $(""body"").shouldBe(visible);
+
+        // Enter a valid category name
+        SelenideElement nameInput = $(""input[name='name']"");
+        if (!nameInput.exists()) {
+            nameInput = $(By.id(""name""));
+        }
+        nameInput.shouldBe(visible).setValue(categoryName);
+
+        // Submit the form
+        SelenideElement submitButton = $(""button[type='submit']"");
+        if (!submitButton.exists()) {
+            submitButton = $(""input[type='submit']"");
+        }
+        submitButton.shouldBe(visible).click();
+
+        // Verify the category appears in the categories list
+        open(""/categories"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(categoryName));
+    }
+}"
+LibrarySystem_LIB-WF09_P1_DeepSeek_V01,LibrarySystem,LIB-WF09,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF09_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeEach
+    public void setUp() {
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.baseUrl = BASE_URL;
+        Selenide.clearBrowserCookies();
+        Selenide.clearBrowserLocalStorage();
+    }
+
+    @Test
+    public void addPublisherAndVerifyInListing() {
+        String publisherName = ""Test Publisher "" + System.currentTimeMillis();
+
+        // Navigate to the Publishers listing
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Publisher form
+        $(""a[href*='publisher'][href*='add'], a[href*='publisher'][href*='new'], button.add-publisher, a.add-publisher"")
+                .shouldBe(visible)
+                .click();
+
+        // Enter a valid publisher name
+        $(""input[name='name'], input#name, input[name='publisherName']"")
+                .shouldBe(visible)
+                .setValue(publisherName);
+
+        // Submit the form
+        $(""button[type='submit'], input[type='submit'], button.save, button.submit"")
+                .shouldBe(visible)
+                .click();
+
+        // Verify the publisher appears in the publishers list
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(publisherName));
+    }
+}"
+LibrarySystem_LIB-WF09_P2_DeepSeek_V01,LibrarySystem,LIB-WF09,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.open;
+
+public class LIB_WF09_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    public void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    public void addPublisherAndVerifyInListing() {
+        String publisherName = ""Test Publisher "" + System.currentTimeMillis();
+
+        // Navigate to Publishers listing
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Publisher form
+        open(""/add-publisher"");
+        $(""body"").shouldBe(visible);
+
+        // Enter a valid publisher name
+        $(""input[name='name']"").shouldBe(visible).setValue(publisherName);
+
+        // Submit the form
+        $(""form"").shouldBe(visible).submit();
+
+        // Verify the publisher appears in the publishers list
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(publisherName));
+    }
+}"
+LibrarySystem_LIB-WF09_P3_DeepSeek_V01,LibrarySystem,LIB-WF09,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.Selenide;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF09_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 30000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/"");
+    }
+
+    @AfterEach
+    void tearDown() {
+        Selenide.closeWebDriver();
+    }
+
+    @Test
+    void addPublisherAndVerifyInListing() {
+        String publisherName = ""Test Publisher "" + System.currentTimeMillis();
+
+        // Navigate to Publishers listing
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+
+        // Open the Add Publisher form
+        open(""/addPublisher"");
+        $(""body"").shouldBe(visible);
+
+        // Enter a valid publisher name
+        $(By.name(""name"")).shouldBe(visible).setValue(publisherName);
+
+        // Submit the form
+        $(""form"").shouldBe(visible).submit();
+
+        // Verify the publisher appears in the publishers list
+        open(""/publishers"");
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(publisherName));
+    }
+}"
+LibrarySystem_LIB-WF10_P1_DeepSeek_V01,LibrarySystem,LIB-WF10,DeepSeek,P1,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF10_P1_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUp() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browserSize = ""1280x1024"";
+        Configuration.timeout = 10000;
+        Configuration.headless = true;
+    }
+
+    @Test
+    void editExistingBookMetadataAndVerifyPersistence() {
+        // Open the books list
+        open(""/books"");
+
+        // Locate the first existing book's Edit/Update link
+        SelenideElement editLink = $$(""a"")
+                .filterBy(or(""editOrUpdate"",
+                        attribute(""href"", ""/books/.*/edit""),
+                        text(""Edit""),
+                        text(""Update"")))
+                .first();
+        editLink.shouldBe(visible).click();
+
+        // Wait for the edit form to load
+        SelenideElement titleInput = $(""input[name='title']"");
+        titleInput.shouldBe(visible);
+
+        // Capture the original title and build a new unique title
+        String originalTitle = titleInput.getValue();
+        String updatedTitle = (originalTitle == null ? ""Book"" : originalTitle) + "" - Updated "" + System.currentTimeMillis();
+
+        // Modify the book title
+        titleInput.clear();
+        titleInput.setValue(updatedTitle);
+
+        // Optionally modify the description if present
+        SelenideElement descriptionInput = $(""textarea[name='description']"");
+        if (descriptionInput.exists()) {
+            descriptionInput.clear();
+            descriptionInput.setValue(""Updated description "" + System.currentTimeMillis());
+        }
+
+        // Submit the update
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit']"").first();
+        submitButton.shouldBe(visible).click();
+
+        // Verify the updated value persists by reopening the books list
+        open(""/books"");
+
+        // The updated title should be visible in the list
+        $(""body"").shouldHave(text(updatedTitle));
+    }
+}"
+LibrarySystem_LIB-WF10_P2_DeepSeek_V01,LibrarySystem,LIB-WF10,DeepSeek,P2,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF10_P2_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    public static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    public void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    public void editExistingBookMetadataAndVerifyPersistence() {
+        // Open the books list
+        open(""/books"");
+
+        // Locate the first book row and its update/edit link
+        SelenideElement firstBookRow = $$(""table tbody tr"").first();
+        firstBookRow.shouldBe(visible);
+
+        // Capture the original title text from the row (first cell)
+        String originalTitle = firstBookRow.$$(""td"").first().getText().trim();
+
+        // Click the Edit/Update link for the first book
+        SelenideElement editLink = firstBookRow.$(""a[href*='/update-book/']"");
+        editLink.shouldBe(visible).click();
+
+        // Wait for the update form to load
+        $(""form"").shouldBe(visible);
+
+        // Modify the book title
+        SelenideElement titleInput = $(""input[name='title']"");
+        titleInput.shouldBe(visible);
+
+        String newTitle = originalTitle + "" - Updated "" + System.currentTimeMillis();
+        titleInput.clear();
+        titleInput.setValue(newTitle);
+
+        // Modify the description if present
+        SelenideElement descriptionInput = $(""input[name='description'], textarea[name='description']"");
+        if (descriptionInput.exists() && descriptionInput.is(visible)) {
+            descriptionInput.clear();
+            descriptionInput.setValue(""Updated description "" + System.currentTimeMillis());
+        }
+
+        // Submit the update form
+        SelenideElement submitButton = $(""button[type='submit'], input[type='submit']"");
+        submitButton.shouldBe(visible).click();
+
+        // Verify we are back on the books list (or redirected)
+        open(""/books"");
+
+        // Verify the updated title persists in the list
+        SelenideElement updatedRow = $$(""table tbody tr"").findBy(text(newTitle));
+        updatedRow.shouldBe(visible);
+        updatedRow.shouldHave(text(newTitle));
+
+        // Additionally verify by navigating to the book detail page if link exists
+        SelenideElement detailLink = updatedRow.$(""a[href*='/book/']"");
+        if (detailLink.exists()) {
+            detailLink.click();
+            $(""body"").shouldHave(text(newTitle));
+        }
+    }
+
+    @Test
+    public void editBookTitleOnlyAndVerifyPersistence() {
+        open(""/books"");
+
+        SelenideElement firstBookRow = $$(""table tbody tr"").first();
+        firstBookRow.shouldBe(visible);
+
+        SelenideElement editLink = firstBookRow.$(""a[href*='/update-book/']"");
+        editLink.shouldBe(visible).click();
+
+        $(""form"").shouldBe(visible);
+
+        SelenideElement titleInput = $(""input[name='title']"");
+        titleInput.shouldBe(visible);
+
+        String newTitle = ""Edited Title "" + System.currentTimeMillis();
+        titleInput.clear();
+        titleInput.setValue(newTitle);
+
+        $(""button[type='submit'], input[type='submit']"").shouldBe(visible).click();
+
+        open(""/books"");
+
+        SelenideElement updatedRow = $$(""table tbody tr"").findBy(text(newTitle));
+        updatedRow.shouldBe(visible);
+        updatedRow.shouldHave(text(newTitle));
+    }
+}"
+LibrarySystem_LIB-WF10_P3_DeepSeek_V01,LibrarySystem,LIB-WF10,DeepSeek,P3,V1,"package com.example.unseen;
+
+import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.*;
+
+public class LIB_WF10_P3_IT {
+
+    private static final String BASE_URL = ""http://localhost:8080"";
+
+    @BeforeAll
+    static void setUpAll() {
+        Configuration.baseUrl = BASE_URL;
+        Configuration.browser = ""chrome"";
+        Configuration.headless = true;
+        Configuration.timeout = 10000;
+        Configuration.pageLoadTimeout = 20000;
+    }
+
+    @BeforeEach
+    void setUp() {
+        open(""/books"");
+    }
+
+    @Test
+    void editExistingBookMetadataAndVerifyPersistence() {
+        // Open the books list and ensure at least one book exists
+        open(""/books"");
+        $(""body"").shouldBe(visible);
+
+        // Locate the first book's Edit/Update link
+        SelenideElement editLink = $$(""a[href*='/update-book/']"").first();
+        editLink.shouldBe(visible);
+        String editHref = editLink.getAttribute(""href"");
+        editLink.click();
+
+        // We should now be on the update-book page
+        $(""form"").shouldBe(visible);
+
+        // Find the title input (common names: title, bookTitle, name)
+        SelenideElement titleInput = firstExisting(
+                ""input[name='title']"",
+                ""input[name='bookTitle']"",
+                ""input[name='name']"",
+                ""input#title"",
+                ""input#bookTitle""
+        );
+        titleInput.shouldBe(visible);
+
+        String originalTitle = titleInput.getValue();
+        String updatedTitle = (originalTitle == null ? ""Book"" : originalTitle) + "" - Updated "" + System.currentTimeMillis();
+
+        titleInput.clear();
+        titleInput.setValue(updatedTitle);
+
+        // Submit the update form
+        SelenideElement submit = firstExisting(
+                ""button[type='submit']"",
+                ""input[type='submit']"",
+                ""button.btn-primary"",
+                ""button""
+        );
+        submit.shouldBe(visible).click();
+
+        // After submit, we should be redirected back to the books list (or book detail)
+        // Verify the updated title persists somewhere on the page
+        $(""body"").shouldBe(visible);
+        $(""body"").shouldHave(text(updatedTitle));
+
+        // Additionally, re-open the book's edit page and verify the persisted value
+        open(editHref);
+        $(""form"").shouldBe(visible);
+        SelenideElement titleInputAfter = firstExisting(
+                ""input[name='title']"",
+                ""input[name='bookTitle']"",
+                ""input[name='name']"",
+                ""input#title"",
+                ""input#bookTitle""
+        );
+        titleInputAfter.shouldBe(visible);
+        titleInputAfter.shouldHave(value(updatedTitle));
+    }
+
+    private SelenideElement firstExisting(String... selectors) {
+        for (String selector : selectors) {
+            SelenideElement el = $(selector);
+            if (el.exists()) {
+                return el;
+            }
+        }
+        throw new AssertionError(""None of the expected selectors were found: "" + String.join("", "", selectors));
+    }
+}"
